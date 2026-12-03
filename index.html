@@ -320,6 +320,7 @@ main { padding-top: var(--nav-h); }
   transition:transform .35s ease, opacity .35s ease; white-space:nowrap;
 }
 #ticket-float.show { transform:translate(-50%,0); opacity:1; pointer-events:auto; }
+.hero-discount { display:block; margin:-34px auto 40px; font-size:.85rem; color:var(--gold); text-decoration:none; animation:fadeUp .7s .5s ease both; }
 #mobile-nav .mn-ticket { color:var(--gold); font-weight:800; }
 
 /* ── REGISTRATION button ── */
@@ -1107,6 +1108,7 @@ footer {
       <a href="https://app.upay.co.il/API6/s.php?m=cDBtaHBJc3RMWlRLUWFSWTZKK2JEQT09" target="_blank" rel="noopener" class="btn-ticket"><span class="btn-ticket-ico">▶</span>רכישת כרטיס</a>
       <a href="https://docs.google.com/forms/d/17XYK1M4WSUv1B1XWZVuOQ8QbJES_zASPk649c-l94Og/viewform" target="_blank" rel="noopener" class="btn-coming-soon"><span class="btn-cs-dot"></span>הרשמה עכשיו</a>
     </div>
+    <a href="https://app.upay.co.il/API6/s.php?m=UlpLaTF1M3F5WE9uenJyTUZmZkFCZz09" target="_blank" rel="noopener" class="hero-discount">חברי מועדון עמותה / דרקון? <u>לכרטיס בהנחה</u></a>
     <div class="hero-countdown">
       <div class="cd-lbl" dir="ltr">// T-MINUS — TIME TO DEPLOYMENT //</div>
       <div id="cd-display"></div>
@@ -1413,7 +1415,7 @@ footer {
 var REGISTRATION_URL = "https://docs.google.com/forms/d/17XYK1M4WSUv1B1XWZVuOQ8QbJES_zASPk649c-l94Og/viewform";
 var TICKET_URL = "https://app.upay.co.il/API6/s.php?m=cDBtaHBJc3RMWlRLUWFSWTZKK2JEQT09";
 // קישור הנחה לחברי מועדון עמותה/דרקון — כל עוד ריק, הכפתור לא מוצג
-var TICKET_DISCOUNT_URL = "";
+var TICKET_DISCOUNT_URL = "https://app.upay.co.il/API6/s.php?m=UlpLaTF1M3F5WE9uenJyTUZmZkFCZz09";
 
 var C = {
   hero:{tagline:"בעולם שבו הכל נראה מוכתב מראש, המרד האמיתי הוא לבחור בעצמך."},
@@ -1655,7 +1657,7 @@ document.getElementById('join-cta').innerHTML='<div class="ticket-box">'+
   '<p class="ticket-lbl" dir="ltr">// ACQUIRE ACCESS TOKEN //</p>'+
   '<div class="ticket-btns">'+
   '<a href="'+TICKET_URL+'" target="_blank" rel="noopener" class="btn-ticket"><span class="btn-ticket-ico">▶</span>רכישת כרטיס</a>'+
-  (TICKET_DISCOUNT_URL?'<a href="'+TICKET_DISCOUNT_URL+'" target="_blank" rel="noopener" class="btn-ticket"><span class="btn-ticket-ico">▶</span>כרטיס בהנחת מועדון עמותה / דרקון</a>':'')+
+  (TICKET_DISCOUNT_URL?'<a href="'+TICKET_DISCOUNT_URL+'" target="_blank" rel="noopener" class="btn-ticket"><span class="btn-ticket-ico">▶</span>כרטיס בהנחת עמותה / דרקון</a>':'')+
   '</div></div>'+
   '<a href="'+REGISTRATION_URL+'" target="_blank" rel="noopener" class="btn-coming-soon" style="margin-top:22px"><span class="btn-cs-dot"></span>למילוי טופס ההרשמה</a>';
 document.getElementById('footer-logo').textContent='PROJECT REBOOT';
