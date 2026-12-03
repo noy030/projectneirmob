@@ -314,12 +314,6 @@ main { padding-top: var(--nav-h); }
 .btn-ticket:active { transform:scale(.97); }
 .btn-ticket-ico { font-size:.7rem; }
 @keyframes ticket-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(184,150,64,.45)} 50%{box-shadow:0 0 22px 2px rgba(184,150,64,.45)} }
-#ticket-float {
-  position:fixed; left:50%; bottom:max(16px, env(safe-area-inset-bottom)); z-index:790;
-  transform:translate(-50%,140%); opacity:0; pointer-events:none;
-  transition:transform .35s ease, opacity .35s ease; white-space:nowrap;
-}
-#ticket-float.show { transform:translate(-50%,0); opacity:1; pointer-events:auto; }
 .hero-discount { display:block; margin:-34px auto 40px; font-size:.85rem; color:var(--gold); text-decoration:none; animation:fadeUp .7s .5s ease both; }
 #mobile-nav .mn-ticket { color:var(--gold); font-weight:800; }
 
@@ -1080,7 +1074,6 @@ footer {
   <a href="https://docs.google.com/forms/d/17XYK1M4WSUv1B1XWZVuOQ8QbJES_zASPk649c-l94Og/viewform" target="_blank" rel="noopener" onclick="closeNav()">✦ הרשמה עכשיו ✦</a>
   <a href="https://app.upay.co.il/API6/s.php?m=cDBtaHBJc3RMWlRLUWFSWTZKK2JEQT09" target="_blank" rel="noopener" onclick="closeNav()" class="mn-ticket">✦ רכישת כרטיס ✦<small>ACQUIRE ACCESS TOKEN</small></a>
 </nav>
-<a href="https://app.upay.co.il/API6/s.php?m=cDBtaHBJc3RMWlRLUWFSWTZKK2JEQT09" target="_blank" rel="noopener" id="ticket-float" class="btn-ticket"><span class="btn-ticket-ico">▶</span>רכישת כרטיס</a>
 
 <main>
 
@@ -1662,16 +1655,6 @@ document.getElementById('join-cta').innerHTML='<div class="ticket-box">'+
   '<a href="'+REGISTRATION_URL+'" target="_blank" rel="noopener" class="btn-coming-soon" style="margin-top:22px"><span class="btn-cs-dot"></span>למילוי טופס ההרשמה</a>';
 document.getElementById('footer-logo').textContent='PROJECT REBOOT';
 document.getElementById('footer-copy').textContent=C.footer.copy;
-
-// floating ticket button: visible after the hero, hidden while the join section is on screen
-(function(){
-  var f=document.getElementById('ticket-float'),hero=document.querySelector('.hero-cta'),join=document.getElementById('join');
-  if(!f||!hero||!('IntersectionObserver' in window))return;
-  var heroVis=true,joinVis=false;
-  function upd(){f.classList.toggle('show',!heroVis&&!joinVis);}
-  new IntersectionObserver(function(e){heroVis=e[0].isIntersecting;upd();}).observe(hero);
-  new IntersectionObserver(function(e){joinVis=e[0].isIntersecting;upd();}).observe(join);
-})();
 
 // mobile nav — closeNav stays global (called from inline onclick in the menu)
 var burger=document.getElementById('burger'),mNav=document.getElementById('mobile-nav');
