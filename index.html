@@ -741,6 +741,10 @@ a.grp-contact { border-bottom:1px dashed rgba(184,150,64,.5);min-height:24px;dis
 #join { background:var(--bg); }
 .join-inner { max-width:500px;margin:0 auto;text-align:center; }
 .join-desc  { font-size:clamp(.9rem,1.9vw,1rem);color:var(--tx-2);line-height:2;margin-bottom:28px; }
+.ticket-box { margin-top:28px;padding-top:24px;border-top:1px solid rgba(184,150,64,.18); }
+.ticket-lbl { font-family:var(--ui);font-size:.62rem;letter-spacing:.22em;color:var(--tx-2);margin-bottom:14px; }
+.ticket-btns { display:flex;flex-direction:column;gap:12px;align-items:stretch;max-width:340px;margin:0 auto; }
+.ticket-btns .btn-coming-soon { justify-content:center;letter-spacing:.08em;padding:0 18px; }
 
 /* ── FOOTER ── */
 footer {
@@ -1383,6 +1387,9 @@ footer {
 
 <script>
 var REGISTRATION_URL = "https://docs.google.com/forms/d/17XYK1M4WSUv1B1XWZVuOQ8QbJES_zASPk649c-l94Og/viewform";
+var TICKET_URL = "https://app.upay.co.il/API6/s.php?m=cDBtaHBJc3RMWlRLUWFSWTZKK2JEQT09";
+// קישור הנחה לחברי מועדון עמותה/דרקון — כל עוד ריק, הכפתור לא מוצג
+var TICKET_DISCOUNT_URL = "";
 
 var C = {
   hero:{tagline:"בעולם שבו הכל נראה מוכתב מראש, המרד האמיתי הוא לבחור בעצמך."},
@@ -1620,7 +1627,13 @@ bindAccordion('.faq-item','.faq-q','.faq-a');
 
 document.getElementById('join-title').textContent='הצטרפו עכשיו';
 document.getElementById('join-desc').textContent=C.join.desc;
-document.getElementById('join-cta').innerHTML='<a href="'+REGISTRATION_URL+'" target="_blank" rel="noopener" class="btn-coming-soon"><span class="btn-cs-dot"></span>למילוי טופס ההרשמה</a>';
+document.getElementById('join-cta').innerHTML='<a href="'+REGISTRATION_URL+'" target="_blank" rel="noopener" class="btn-coming-soon"><span class="btn-cs-dot"></span>למילוי טופס ההרשמה</a>'+
+  '<div class="ticket-box">'+
+  '<p class="ticket-lbl" dir="ltr">// ACQUIRE ACCESS TOKEN //</p>'+
+  '<div class="ticket-btns">'+
+  '<a href="'+TICKET_URL+'" target="_blank" rel="noopener" class="btn-coming-soon"><span class="btn-cs-dot"></span>רכישת כרטיס</a>'+
+  (TICKET_DISCOUNT_URL?'<a href="'+TICKET_DISCOUNT_URL+'" target="_blank" rel="noopener" class="btn-coming-soon"><span class="btn-cs-dot"></span>כרטיס בהנחת מועדון עמותה / דרקון</a>':'')+
+  '</div></div>';
 document.getElementById('footer-logo').textContent='PROJECT REBOOT';
 document.getElementById('footer-copy').textContent=C.footer.copy;
 
