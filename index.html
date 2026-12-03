@@ -301,6 +301,27 @@ main { padding-top: var(--nav-h); }
 .hero-cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
   margin-bottom: 48px; animation: fadeUp .7s .42s ease both; }
 
+/* ── TICKET button (primary) ── */
+.btn-ticket {
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--gold); color:#0d0c0a; border:1px solid var(--gold);
+  font-family:var(--ui); font-size:.95rem; font-weight:800; letter-spacing:.08em;
+  padding:0 34px; height:54px; border-radius:3px; text-decoration:none;
+  animation:ticket-pulse 2.4s ease-in-out infinite;
+  transition:transform .15s, filter .2s;
+}
+.btn-ticket:hover { filter:brightness(1.12); }
+.btn-ticket:active { transform:scale(.97); }
+.btn-ticket-ico { font-size:.7rem; }
+@keyframes ticket-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(184,150,64,.45)} 50%{box-shadow:0 0 22px 2px rgba(184,150,64,.45)} }
+#ticket-float {
+  position:fixed; left:50%; bottom:max(16px, env(safe-area-inset-bottom)); z-index:790;
+  transform:translate(-50%,140%); opacity:0; pointer-events:none;
+  transition:transform .35s ease, opacity .35s ease; white-space:nowrap;
+}
+#ticket-float.show { transform:translate(-50%,0); opacity:1; pointer-events:auto; }
+#mobile-nav .mn-ticket { color:var(--gold); font-weight:800; }
+
 /* ── REGISTRATION button ── */
 .btn-coming-soon {
   display: inline-flex; align-items: center; gap: 10px;
@@ -741,10 +762,10 @@ a.grp-contact { border-bottom:1px dashed rgba(184,150,64,.5);min-height:24px;dis
 #join { background:var(--bg); }
 .join-inner { max-width:500px;margin:0 auto;text-align:center; }
 .join-desc  { font-size:clamp(.9rem,1.9vw,1rem);color:var(--tx-2);line-height:2;margin-bottom:28px; }
-.ticket-box { margin-top:28px;padding-top:24px;border-top:1px solid rgba(184,150,64,.18); }
+.ticket-box { padding:22px 18px;border:1px solid rgba(184,150,64,.35);background:rgba(184,150,64,.05); }
 .ticket-lbl { font-family:var(--ui);font-size:.62rem;letter-spacing:.22em;color:var(--tx-2);margin-bottom:14px; }
 .ticket-btns { display:flex;flex-direction:column;gap:12px;align-items:stretch;max-width:340px;margin:0 auto; }
-.ticket-btns .btn-coming-soon { justify-content:center;letter-spacing:.08em;padding:0 18px; }
+.ticket-btns .btn-ticket { justify-content:center; }
 
 /* ── FOOTER ── */
 footer {
@@ -1056,7 +1077,9 @@ footer {
   <a href="#team"     onclick="closeNav()">צוות<small>TEAM</small></a>
   <a href="#faq"      onclick="closeNav()">שאלות נפוצות<small>FAQ</small></a>
   <a href="https://docs.google.com/forms/d/17XYK1M4WSUv1B1XWZVuOQ8QbJES_zASPk649c-l94Og/viewform" target="_blank" rel="noopener" onclick="closeNav()">✦ הרשמה עכשיו ✦</a>
+  <a href="https://app.upay.co.il/API6/s.php?m=cDBtaHBJc3RMWlRLUWFSWTZKK2JEQT09" target="_blank" rel="noopener" onclick="closeNav()" class="mn-ticket">✦ רכישת כרטיס ✦<small>ACQUIRE ACCESS TOKEN</small></a>
 </nav>
+<a href="https://app.upay.co.il/API6/s.php?m=cDBtaHBJc3RMWlRLUWFSWTZKK2JEQT09" target="_blank" rel="noopener" id="ticket-float" class="btn-ticket"><span class="btn-ticket-ico">▶</span>רכישת כרטיס</a>
 
 <main>
 
@@ -1081,6 +1104,7 @@ footer {
     </div>
     <p class="hero-tagline" id="hero-tagline"></p>
     <div class="hero-cta">
+      <a href="https://app.upay.co.il/API6/s.php?m=cDBtaHBJc3RMWlRLUWFSWTZKK2JEQT09" target="_blank" rel="noopener" class="btn-ticket"><span class="btn-ticket-ico">▶</span>רכישת כרטיס</a>
       <a href="https://docs.google.com/forms/d/17XYK1M4WSUv1B1XWZVuOQ8QbJES_zASPk649c-l94Og/viewform" target="_blank" rel="noopener" class="btn-coming-soon"><span class="btn-cs-dot"></span>הרשמה עכשיו</a>
     </div>
     <div class="hero-countdown">
@@ -1627,15 +1651,25 @@ bindAccordion('.faq-item','.faq-q','.faq-a');
 
 document.getElementById('join-title').textContent='הצטרפו עכשיו';
 document.getElementById('join-desc').textContent=C.join.desc;
-document.getElementById('join-cta').innerHTML='<a href="'+REGISTRATION_URL+'" target="_blank" rel="noopener" class="btn-coming-soon"><span class="btn-cs-dot"></span>למילוי טופס ההרשמה</a>'+
-  '<div class="ticket-box">'+
+document.getElementById('join-cta').innerHTML='<div class="ticket-box">'+
   '<p class="ticket-lbl" dir="ltr">// ACQUIRE ACCESS TOKEN //</p>'+
   '<div class="ticket-btns">'+
-  '<a href="'+TICKET_URL+'" target="_blank" rel="noopener" class="btn-coming-soon"><span class="btn-cs-dot"></span>רכישת כרטיס</a>'+
-  (TICKET_DISCOUNT_URL?'<a href="'+TICKET_DISCOUNT_URL+'" target="_blank" rel="noopener" class="btn-coming-soon"><span class="btn-cs-dot"></span>כרטיס בהנחת מועדון עמותה / דרקון</a>':'')+
-  '</div></div>';
+  '<a href="'+TICKET_URL+'" target="_blank" rel="noopener" class="btn-ticket"><span class="btn-ticket-ico">▶</span>רכישת כרטיס</a>'+
+  (TICKET_DISCOUNT_URL?'<a href="'+TICKET_DISCOUNT_URL+'" target="_blank" rel="noopener" class="btn-ticket"><span class="btn-ticket-ico">▶</span>כרטיס בהנחת מועדון עמותה / דרקון</a>':'')+
+  '</div></div>'+
+  '<a href="'+REGISTRATION_URL+'" target="_blank" rel="noopener" class="btn-coming-soon" style="margin-top:22px"><span class="btn-cs-dot"></span>למילוי טופס ההרשמה</a>';
 document.getElementById('footer-logo').textContent='PROJECT REBOOT';
 document.getElementById('footer-copy').textContent=C.footer.copy;
+
+// floating ticket button: visible after the hero, hidden while the join section is on screen
+(function(){
+  var f=document.getElementById('ticket-float'),hero=document.querySelector('.hero-cta'),join=document.getElementById('join');
+  if(!f||!hero||!('IntersectionObserver' in window))return;
+  var heroVis=true,joinVis=false;
+  function upd(){f.classList.toggle('show',!heroVis&&!joinVis);}
+  new IntersectionObserver(function(e){heroVis=e[0].isIntersecting;upd();}).observe(hero);
+  new IntersectionObserver(function(e){joinVis=e[0].isIntersecting;upd();}).observe(join);
+})();
 
 // mobile nav — closeNav stays global (called from inline onclick in the menu)
 var burger=document.getElementById('burger'),mNav=document.getElementById('mobile-nav');
