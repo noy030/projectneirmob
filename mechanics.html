@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מכאניקת המשחק — PROJECT REBOOT</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0c0c10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="מכאניקת המשחק — PROJECT REBOOT">
+<meta property="og:description" content="ציוד ונשקים, חוקי לחימה, נקודות חיים ומוות, דגמים, יכולות מיוחדות, משאבים ופריצת תיבות.">
+<meta property="og:image" content="https://noy030.github.io/projectneirmob/mech_resources.jpg">
+<meta property="og:url" content="https://noy030.github.io/projectneirmob/mechanics.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0c0c10; --bg-2:#111118; --bg-3:#181820; --bg-4:#1e1e28;
+  --br:#252530; --br-hi:#38383f;
+  --tx:#ddd8cc; --tx-2:#8c8880; --tx-3:#5e5d58;
+  --android:#c8c4a8; --machine:#7ab8b4; --machine-2:#4a7a78;
+  --ok:#5d8a55; --no:#a0453d; --red:#c25a4e;
+  --ui:'Share Tech Mono', monospace; --he:'Heebo', sans-serif;
+  --r:6px; --safe:env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--tx); font-family:var(--he); font-size:16px; line-height:1.75; direction:rtl; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+body::after { content:''; position:fixed; top:0; left:0; right:0; bottom:0; pointer-events:none; z-index:2000;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0, rgba(0,0,0,.18) 1px, transparent 1px, transparent 3px); opacity:.35; }
+a { color:var(--machine); text-decoration:none; }
+img { display:block; max-width:100%; height:auto; }
+.wrap { max-width:760px; margin:0 auto; padding:16px 16px calc(60px + var(--safe)); }
+
+.top { display:flex; justify-content:space-between; align-items:center; padding:6px 0 12px; border-bottom:1px solid var(--br); }
+.top a { color:var(--tx-2); font-size:14px; padding:6px 0; }
+.top a:hover { color:var(--tx); }
+.top .sys { font-family:var(--ui); font-size:11px; letter-spacing:.2em; color:var(--tx-3); direction:ltr; }
+
+.head { text-align:center; padding:30px 0 18px; }
+.head .eye { font-family:var(--ui); font-size:12px; letter-spacing:.3em; color:var(--machine-2); direction:ltr; }
+.head h1 { font-weight:300; font-size:clamp(28px,8vw,42px); line-height:1.2; margin:6px 0 10px; }
+.head p { color:var(--tx-2); font-size:15px; max-width:520px; margin:0 auto; }
+
+/* sticky chip index */
+.toc { position:sticky; top:0; z-index:50; background:rgba(12,12,16,.94); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--br); margin:0 -16px 8px; padding:10px 16px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; }
+.toc::-webkit-scrollbar { display:none; }
+.toc a { flex-shrink:0; font-size:13px; color:var(--tx-2); border:1px solid var(--br-hi); border-radius:20px; padding:5px 12px; white-space:nowrap; }
+.toc a:hover { color:var(--tx); border-color:var(--tx-2); }
+
+section { padding:30px 0 6px; scroll-margin-top:56px; }
+.sh { display:flex; align-items:baseline; gap:12px; border-bottom:1px solid var(--br-hi); padding-bottom:8px; margin-bottom:16px; }
+.sh .n { font-family:var(--ui); color:var(--machine-2); font-size:13px; direction:ltr; }
+.sh h2 { font-size:clamp(21px,5.5vw,26px); font-weight:500; }
+.sh .en { margin-inline-start:auto; font-family:var(--ui); font-size:11px; letter-spacing:.18em; color:var(--tx-3); direction:ltr; }
+h3 { font-size:17px; font-weight:700; margin:20px 0 8px; color:var(--android); }
+p { margin-bottom:10px; }
+.dim { color:var(--tx-2); font-size:15px; }
+ol, ul { padding-inline-start:22px; margin-bottom:10px; }
+li { margin-bottom:6px; }
+li::marker { color:var(--tx-3); }
+b, strong { font-weight:700; color:#eee9dd; }
+.warn { color:var(--red); }
+
+.card { background:var(--bg-2); border:1px solid var(--br); border-inline-start:2px solid var(--machine-2); border-radius:var(--r); padding:14px 16px; margin:12px 0; }
+.card.a { border-inline-start-color:var(--android); }
+.card.r { border-inline-start-color:var(--red); }
+.card .k { font-family:var(--ui); font-size:11px; letter-spacing:.18em; color:var(--tx-3); direction:ltr; text-align:right; margin-bottom:2px; }
+.card h4 { font-size:18px; font-weight:500; margin-bottom:6px; }
+.card h4 small { font-family:var(--ui); font-size:12px; color:var(--tx-2); margin-inline-start:8px; letter-spacing:.08em; }
+.hp { display:inline-block; font-family:var(--ui); font-size:13px; border:1px solid var(--br-hi); border-radius:4px; padding:0 8px; margin-bottom:8px; color:var(--android); }
+
+.tbl-wrap { overflow-x:auto; margin:12px 0; border:1px solid var(--br); border-radius:var(--r); }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { padding:9px 10px; text-align:right; border-bottom:1px solid var(--br); vertical-align:top; }
+th { background:var(--bg-3); font-weight:500; color:var(--tx-2); font-size:13px; white-space:nowrap; }
+tr:last-child td { border-bottom:none; }
+td.c { text-align:center; font-family:var(--ui); font-size:15px; width:64px; }
+td.y { color:#9bc690; background:rgba(93,138,85,.14); }
+td.x { color:#d98a80; background:rgba(160,69,61,.12); }
+.legend { font-size:13px; color:var(--tx-2); }
+
+.shots { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+.shots figure { border:1px solid var(--br); border-radius:var(--r); overflow:hidden; background:var(--bg-3); }
+.shots figcaption { font-size:12px; color:var(--tx-2); text-align:center; padding:6px; }
+.wide-img { border:1px solid var(--br); border-radius:var(--r); margin:12px 0; }
+
+.back { display:block; text-align:center; margin-top:40px; padding:14px; border:1px solid var(--machine-2); border-radius:var(--r); background:rgba(122,184,180,.06); }
+.foot { text-align:center; font-family:var(--ui); font-size:11px; letter-spacing:.2em; color:var(--tx-3); margin-top:20px; direction:ltr; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="index.html#rules">→ חזרה לאתר</a>
+    <span class="sys">FIELD MANUAL // v1</span>
+  </div>
+
+  <div class="head">
+    <div class="eye">// GAME MECHANICS</div>
+    <h1>מכאניקת המשחק</h1>
+    <p>כל מה שצריך לדעת לפני שיוצאים לשטח: נשקים, לחימה, מוות וחזרה לחיים, דגמים, יכולות, משאבים ופריצת תיבות.</p>
+  </div>
+
+  <nav class="toc" aria-label="תוכן העניינים">
+    <a href="#gear">ציוד ונשקים</a>
+    <a href="#combat">חוקי לחימה</a>
+    <a href="#hp">חיים ומוות</a>
+    <a href="#respawn">Respawn</a>
+    <a href="#models">דגמים</a>
+    <a href="#loadout">שילובי נשקים</a>
+    <a href="#abilities">יכולות מיוחדות</a>
+    <a href="#phones">טלפונים</a>
+    <a href="#resources">משאבים</a>
+    <a href="#engineering">הנדסה וחנות</a>
+    <a href="#hack">פריצת תיבות</a>
+  </nav>
+
+  <!-- 01 -->
+  <section id="gear">
+    <div class="sh"><span class="n">01</span><h2>ציוד ונשקים</h2><span class="en">EQUIPMENT</span></div>
+    <ol>
+      <li>בתחילת המשחק כל נשק עובר בדיקת תקינות. נשק שעבר מקבל מדבקה, ו<b>אי אפשר להשתמש בנשק בלי מדבקה</b>.</li>
+      <li>נלחמים רק בנשקי לארפ ובנשקי נרף תקניים. <b>נשקי הטווח היחידים במשחק הם נשקי נרף.</b></li>
+      <li>מותרים רק נשקי לארפ תקניים (״נשק רך״) עם ליבת פיברגלס, חיסומים פנימיים וספוג רך. כל נשק נבדק לפי התנאים האלה:
+        <ul>
+          <li>אין תחושת קשיחות בקצה הנשק, בדקירה או במכה.</li>
+          <li>אין תחושת קשיחות במכה חזקה בצד הנשק.</li>
+          <li>יש חיסומים בטיחותיים בידית, בגארד ובלהב.</li>
+          <li>הציפוי לא שחוק.</li>
+          <li>השדרה מחוברת היטב לספוג שסביבה, בלי ״ריקוד״.</li>
+          <li>אין סכנת חיתוך או שריטה.</li>
+        </ul>
+      </li>
+      <li>המאסטרים רשאים לבדוק נשקים באקראי במהלך המשחק. נשק שלא עבר אישור, או לא תוקן, יוצא מהמשחק מיד.</li>
+    </ol>
+
+    <h3>הגבלות אורך לנשק קר</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>סוג</th><th>מינימום</th><th>מקסימום</th></tr>
+      <tr><td>קצר</td><td>25 ס״מ</td><td>90 ס״מ</td></tr>
+      <tr><td>ארוך</td><td>90 ס״מ</td><td>110 ס״מ</td></tr>
+      <tr><td>דו־ידני</td><td>110 ס״מ</td><td>165 ס״מ</td></tr>
+      <tr><td>מוט</td><td>165 ס״מ</td><td>220 ס״מ</td></tr>
+    </table></div>
+    <p class="dim">* מגנים אינם חלק ממכאניקת המשחק.</p>
+
+    <h3>נשקי נרף</h3>
+    <ol>
+      <li>בתחילת המשחק נשקי הנרף עוברים בדיקה. אי אפשר להשתמש בנשק שלא עבר אותה.</li>
+      <li>מותרים רובים ואקדחים של Nerf, X-Shot ו-Dart Zone. התחמושת המאושרת: Accustrike, Elite ו-Mega. נשקים של חברות אחרות יעברו בדיקה קפדנית יותר לפני אישור.</li>
+      <li class="warn"><b>אסורים:</b> נשקי הטלה, חץ וקשת (כולל של נרף), איירסופט, כדורי ג׳ל וחיקויים זולים. משגר עם מודיפיקציה פנימית ייבדק, ואם הוא יורה חזק מדי ייפסל. נשקים שמשתמשים בתחמושת Rival אסורים.</li>
+      <li>טווח מינימום לירי: <b>3 מטר</b>.</li>
+    </ol>
+    <h3>סוגי ירי</h3>
+    <ul>
+      <li><b>ירי בודד:</b> מוכנס ונורה חץ אחד בכל פעם.</li>
+      <li><b>ירי ידני:</b> מנגנון דריכה לפני כל ירייה, ירי ממחסנית או מתוף.</li>
+      <li><b>ירי חצי־אוטומטי:</b> כל לחיצה על ההדק יורה חץ אחד, בלי דריכה.</li>
+      <li><b>ירי אוטומטי:</b> ירי רציף של כמה חצים בלחיצה אחת.</li>
+    </ul>
+  </section>
+
+  <!-- 02 -->
+  <section id="combat">
+    <div class="sh"><span class="n">02</span><h2>חוקי לחימה</h2><span class="en">COMBAT</span></div>
+    <h3>פגיעות</h3>
+    <ul>
+      <li>כל פגיעה ברורה בנשק קר מורידה <b>נקודת חיים אחת (נק״פ)</b>.</li>
+      <li>כל פגיעה ברורה של ירי נרף מורידה <b>נקודת חיים אחת</b>.</li>
+      <li>פגיעות בראש, בצוואר, במפשעה ובכף היד שאוחזת בנשק לא נספרות.</li>
+      <li class="warn"><b>חל איסור מוחלט לכוון לפנים</b>, גם בנשק קר וגם בנרף. מומלץ להשתמש במשקפי מגן.</li>
+    </ul>
+    <h3>בטיחות והוגנות</h3>
+    <ul>
+      <li>אין להפעיל כוח מופרז. מכה מסמנים במגע, לא בעוצמה. התפרעות מובילה להגבלת חימוש, ואחרי אזהרה להוצאה מקרבות.</li>
+      <li>אין לחסום מכה בנרף או בפריט שאינו נשק לארפ.</li>
+      <li>מי שתוקף דמות לא חמושה בנשק לארפ מסמן את המכות בזהירות כפולה, כי לדמות לא חמושה אין דרך לחסום או להתגונן.</li>
+      <li>הנפגע סופר בעצמו, ואף אחד לא ״מיידע״ אחר על פגיעה. אפשר לדווח לצוות על חשד להתעלמות מפגיעות.</li>
+      <li>לא משתמשים בנשק של מישהו אחר בלי אישור. חץ שהורם מהרצפה נבדק במבט ובמגע לפני טעינה, כדי לוודא שהוא לא שבור או עקום.</li>
+    </ul>
+  </section>
+
+  <!-- 03 -->
+  <section id="hp">
+    <div class="sh"><span class="n">03</span><h2>נקודות חיים ומוות</h2><span class="en">HIT POINTS</span></div>
+    <p><b>מגבלת נק״פ:</b> המקסימום במשחק הוא <b>7 נק״פ</b>, לא משנה כמה שדרוגים, חפצים או יכולות הדמות השיגה. <b>אין בונוס נק״פ על שריון.</b></p>
+    <div class="tbl-wrap"><table>
+      <tr><th>מצב</th><th>מתי</th><th>מה קורה</th></tr>
+      <tr><td><b>פעיל</b></td><td>1 נק״פ ומעלה</td><td>הדמות פעילה ומתפקדת.</td></tr>
+      <tr><td><b>מנוטרל</b></td><td>ירידה ל-0 נק״פ</td><td>הדמות לא יכולה להילחם ומורשית לזחול בלבד. אם הנטרול קרה באזור לחימה פעיל, מתרחקים בהליכה (בלי ריצה) למקום הבטוח הקרוב, מרימים את הנשק מעל הראש וכורעים ברך. מרגע הירידה ל-0 מתחילה ספירה של 30 שניות (ספירת מצב מוות), והיא לא נעצרת גם בזמן ההליכה למקום המוגן.</td></tr>
+      <tr><td><b>מוות</b></td><td>עברו 30 שניות בלי ייצוב, או שבוצע וידאו הריגה</td><td>יד על הראש והליכה לנקודת ה-Respawn.</td></tr>
+      <tr><td><b>מחזור חיים חדש</b></td><td>הגעה לנקודת ה-Respawn</td><td>הדמות חוזרת עם הנק״פ הבסיסי, והיכולות של ״פעם במחזור חיים״ מתחדשות.</td></tr>
+    </table></div>
+    <h3>וידאו הריגה</h3>
+    <p>קטע רולפליי קצר ומכבד שמייצג הריגה של דמות מנוטרלת. מכיוון שמדובר במכונות ובאנדרואידים, הרעיון הוא לקדם <b>רולפליי דרך תיאור או סימון של השבתת המערכת</b>: למשל ״ניתוק״ רכיב מרכזי, ״שבירה״ או עקירה של ליבת אנרגיה, או כיבוי ידני של המערכות. בסוף הקטע הדמות מתה מיד, וחוזרת לחיים רק אחרי מעבר בנקודת ה-Respawn.</p>
+    <h3>גרירה</h3>
+    <p>כל דמות יכולה ״לגרור״ דמות מנוטרלת: יד על הכתף והליכה יחד (בהסכמה, אוף־פליי בלבד). אין גרירה פיזית אמיתית. דמות שנגררה וננטשה ממשיכה את הספירה, ומתה בסופה אם לא יוצבה. מטרת הגרירה היא להביא את הדמות למקום בטוח שבו יוכלו לרפא אותה.</p>
+    <p>דמות שהגיעה למצב מוות הולכת לעמדת ה-Respawn, ושם היא מקבלת תדריך להמשך וחזרה למשחק.</p>
+  </section>
+
+  <!-- 04 -->
+  <section id="respawn">
+    <div class="sh"><span class="n">04</span><h2>חזרה לחיים</h2><span class="en">RESPAWN</span></div>
+    <p>במחנה המכונות יש את מפעל הייצור, ובמחנה האנדרואידים יש את הבונקר: שתי עמדות המוות המשחקיות. כשדמות מתה, היא מגיעה לעמדה וסורקת את הברקוד, ובטלפון מופיע ההסבר הסיפורי על החזרה לחיים: תיקון המכונה והחזרתה לתפקוד, או שחזור הזיכרונות לגוף חדש של אנדרואיד.</p>
+    <div class="shots">
+      <figure><img src="mech_respawn_machine.jpg" width="420" height="773" alt="מסך Respawn של מכונות" loading="lazy"><figcaption>מכונות · מפעל הייצור</figcaption></figure>
+      <figure><img src="mech_respawn_android.jpg" width="420" height="772" alt="מסך Respawn של אנדרואידים" loading="lazy"><figcaption>אנדרואידים · הבונקר</figcaption></figure>
+    </div>
+    <p>בסוף ההסבר, דמויות מסוימות יקבלו <b>משימה</b>, <b>השלכה</b> סיפורית או מכאנית, או <b>מידע על העולם</b>.</p>
+    <p>על הדמויות לסיים את המשימה ולדווח לרשת או למפעיל במחזור החיים הנוכחי (עד הפעם הבאה שהן מתות), כדי לקבל תגמול: יכולת מיוחדת, מידע על העולם או משאב למתכונים.</p>
+    <div class="card"><div class="k">QUEST // MACHINE</div><h4>דוגמה לקווסט מכונות</h4><p>המפעל שבנה אותך מחדש נשאר בלי מלאי. עלייך להביא 2 רכיבים אלקטרוניים לראש הכפר ולהסביר שהם עבור המפעל.</p></div>
+    <div class="card a"><div class="k">QUEST // ANDROID</div><h4>דוגמה לקווסט אנדרואידים</h4><p>עלייך לגשת למכונה בלי לתקוף, ולשאול מה היא יודעת על בני האדם. את התשובה יש לדווח למפעיל.</p></div>
+    <div class="card r"><div class="k">CONSEQUENCE</div><h4>השלכות מכאניות אפשריות</h4>
+      <ul>
+        <li><b>זרוע לא מכוילת:</b> ב-15 הדקות הבאות מותר לך להחזיק נשק ביד אחת בלבד.</li>
+        <li><b>השחתת נתונים:</b> הזיכרון שלך עלה בצורה לא תקינה, ועלייך לוותר על פריט מידע שברשותך.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section id="models">
+    <div class="sh"><span class="n">05</span><h2>דגמים</h2><span class="en">MODELS</span></div>
+    <p>הדגם הוא המקצוע המכאני של הדמות. הוא קובע את הנק״פ ההתחלתי, את היכולות ואת סוגי הנשק שהדמות יכולה להשתמש בהם. לאנדרואידים ולמכונות יש דגמים זהים ביכולותיהם, עם שמות והסברים משחקיים שונים.</p>
+    <p><b>כל דמות נוצרת כדגם אחד.</b> אי אפשר לשלב דגמים או לעבור ביניהם בלי להחליף דמות.</p>
+
+    <div class="card">
+      <div class="k">TYPE B</div><h4>מכונת קרב <small>Type B</small></h4>
+      <span class="hp">BASE HP: 4</span>
+      <p><b>יכולת מיוחדת · מגן אנרגיה:</b> פעם אחת בכל מחזור חיים, הדמות יכולה להפעיל חסינות לפגיעות נרף למשך 20 שניות. היא מודיעה לסביבה שהיא משתמשת ביכולת בקריאה ״מגן אנרגיה״, ויכולה ללוות את הקריאה ברולפליי או בתנועות שמציגות את המגן.</p>
+    </div>
+    <div class="card">
+      <div class="k">TYPE H</div><h4>מכונת תחזוקה <small>Type H</small></h4>
+      <span class="hp">BASE HP: 2</span>
+      <ul>
+        <li><b>ריפוי:</b> הדמות יכולה לרפא נקודת פגיעה אחת לדמות אחרת: עומדים לידה ומבצעים קטע רולפליי קצר של כמה שניות, למשל החלפת חלק, ריסטרט למעבד, החלפת שמן או ריתוך חתכים. אפשר לרפא דמות מנוטרלת ולהחזיר אותה ל-1 נק״פ.</li>
+        <li><b>משאבי ריפוי:</b> לכל דמות עם יכולת ״ריפוי״ יש 5 סלוטים. כל ריפוי או ייצוב מוריד סלוט אחד. בחזרה למחנה הסלוטים מתמלאים מחדש.</li>
+        <li><b>יכולת מיוחדת · ריפוי קולקטיבי:</b> פעם אחת במחזור חיים, אפשר לרפא עד 3 דמויות לבחירה ב-1 נק״פ. כל הדמויות צריכות להיות בטווח של עד מטר מהדמות שמפעילה את היכולת.</li>
+        <li><b>בונוס בעמדת ההנדסה:</b> הדמות יכולה לייצר יכולת או חפץ עם רכיב אחד פחות מהמתכון (למשל 2 בדיל במקום 3).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="k">TYPE S</div><h4>מכונת מחקר <small>Type S</small></h4>
+      <span class="hp">BASE HP: 3</span>
+      <p><b>יכולת מיוחדת · פריצת תיבות:</b> הדגם היחיד שמסוגל לפרוץ למערכות אלקטרוניות, פשוטות ומסובכות. במשחק זה נעשה בסריקת ברקודים שפזורים בשטח, וכך אפשר לחלץ מידע חיוני או להשיג משאבים. <a href="#hack">הרחבה בפרק פריצת תיבות</a>.</p>
+    </div>
+
+    <h3>חסינות בזמן פריצה</h3>
+    <p><b>אסור להזיז תיבה ממקומה. מותר לקחת רק את התוכן שלה.</b></p>
+    <ol>
+      <li>מותר להתחיל סריקה רק כשאין לחימה או אויבים בטווח של 10 מטרים ברגע תחילת הסריקה. דמות שהתחילה סריקה כחוק נשארת חסינה, גם אם אויב מגיע.</li>
+      <li>במהלך הסריקה הדמות נשארת במקומה, הנשקים מונחים על הרצפה, והיא לא נלחמת. אסור לפגוע בה או להפריע לטלפון.</li>
+      <li>בסוף הסריקה, בהצלחה או בכישלון, הדמות מרימה את הנשקים ושוב אפשר לפגוע בה.</li>
+      <li>אם הניסיון הראשון לא הצליח, אפשר לנסות לפרוץ את התיבה פעם נוספת, רק אם עדיין מתקיים חוק 1 (אין לחימה או אויבים בטווח 10 מטרים ברגע תחילת הניסיון החוזר).</li>
+      <li class="warn">אסור להתחיל סריקה כדי להימנע מקרב. מאסטר רשאי לבטל את החסינות של מי שמנצל את החוק.</li>
+    </ol>
+  </section>
+
+  <!-- 06 -->
+  <section id="loadout">
+    <div class="sh"><span class="n">06</span><h2>שילובי נשקים לכל מקצוע</h2><span class="en">LOADOUT</span></div>
+    <p class="legend">שילובי הנשקים ההתחלתיים לכל דגם. <span style="color:#9bc690">✓ אפשרי</span> · <span style="color:#d98a80">✕ לא אפשרי</span></p>
+    <div class="tbl-wrap"><table>
+      <tr><th>שילוב</th><th>B · קרב</th><th>S · מחקר</th><th>H · תחזוקה</th></tr>
+      <tr><td>נשק קצר לבד</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+      <tr><td>נשק ארוך לבד</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+      <tr><td>נשק דו־ידני</td><td class="c y">✓</td><td class="c x">✕</td><td class="c x">✕</td></tr>
+      <tr><td>מוט / חנית</td><td class="c y">✓</td><td class="c x">✕</td><td class="c x">✕</td></tr>
+      <tr><td>שני נשקים (דואל)</td><td class="c y">✓</td><td class="c y">✓</td><td class="c x">✕</td></tr>
+      <tr><td>נרף יד אחת, ירי ידני / בודד</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+      <tr><td>נרף חצי־אוטומט</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+      <tr><td>נרף אוטומט</td><td class="c y">✓</td><td class="c x">✕</td><td class="c x">✕</td></tr>
+      <tr><td>נשק קצר + נרף ידני / בודד</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+      <tr><td>נשק קצר + נרף חצי־אוטומט / אוטומט</td><td class="c y">✓</td><td class="c x">✕</td><td class="c x">✕</td></tr>
+      <tr><td>נשק ארוך + נרף אוטומט</td><td class="c x">✕</td><td class="c x">✕</td><td class="c x">✕</td></tr>
+      <tr><td>שני רובי נרף שאינם אוטומטיים</td><td class="c y">✓</td><td class="c x">✕</td><td class="c x">✕</td></tr>
+      <tr><td>נרף דו־ידני</td><td class="c y">✓</td><td class="c x">✕</td><td class="c x">✕</td></tr>
+    </table></div>
+  </section>
+
+  <!-- 07 -->
+  <section id="abilities">
+    <div class="sh"><span class="n">07</span><h2>יכולות מיוחדות</h2><span class="en">ABILITIES</span></div>
+    <p>במהלך המשחק, דמויות יכולות להשיג יכולות מיוחדות נוספות על היכולת של המקצוע שלהן. יש ארבע דרכים להשיג אותן:</p>
+    <ol>
+      <li><b>חקר:</b> סריקת השטח, מציאת משאבים, ברקודים ותיבות.</li>
+      <li><b>עמדת הנדסה:</b> המקום שבו משאבים הופכים ליכולות ולכלים. <a href="#engineering">פירוט בהמשך</a>.</li>
+      <li><b>ניצחון בוסים:</b> בוסים מובסים משאירים אחריהם יכולות ושדרוגים.</li>
+      <li><b>השלמת קווסטים:</b> קווסטים מתגמלים ביכולות שקשורות לעלילה.</li>
+    </ol>
+    <h3>טבלת יכולות שאפשר להשיג במשחק</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>קטגוריה</th><th>יכולת</th><th>אפקט בקצרה</th></tr>
+      <tr><td>ריפוי</td><td>ערכת ריפוי בסיסית</td><td>מרפא 1 נק״פ לדמות אחת, חד־פעמי.</td></tr>
+      <tr><td>ריפוי</td><td>ערכת ריפוי מתקדמת</td><td>מרפא 3 נק״פ לדמות אחת, חד־פעמי.</td></tr>
+      <tr><td>הגנה</td><td>שיפור עמידות</td><td>‎+1 נק״פ קבוע לדמות, עד 7 נק״פ.</td></tr>
+      <tr><td>הגנה</td><td>רשת הסוואה</td><td>אפשרות להיות בלתי נראה, בלי יכולת תקיפה או דיבור. אפשר ללכת בכל שטח המשחק חוץ מאזורי המחנות. חד־פעמי. סימון: ידיים באיקס על אזור החזה.</td></tr>
+      <tr><td>לחימה</td><td>שדרוג יכולת נשיאה</td><td>הרחבת שילובי הנשק הזמינים לדמות: בחירת שילוב נוסף מחוץ למגבלות המקצוע המקורי, והכשרת השימוש בו.</td></tr>
+      <tr><td>לחימה</td><td>פצצת EMP</td><td>סימון: ידיים מושטות קדימה בצורת קונוס. כל דמות בטווח מטר מהקונוס מקבלת נזק של 1 נק״פ. חד־פעמי.</td></tr>
+      <tr><td>לחימה</td><td>חישמול</td><td>הורדת 2 נק״פ בהצבעה לדמות אחת, חד־פעמי.</td></tr>
+      <tr><td>עלילה</td><td>קוד סיוע לפריצה</td><td>עזרה בפריצת תיבות. <a href="#hack-codes">הסבר מורחב</a>.</td></tr>
+    </table></div>
+    <p class="dim">* שימוש ביכולות לחימה מיוחדות שנוגעות לדמויות נוספות מוכרז בקול רם, בקריאת שם היכולת.<br>** היכולות מוצגות בקלפים פיזיים, ולא דרך האפליקציה.</p>
+  </section>
+
+  <!-- 08 -->
+  <section id="phones">
+    <div class="sh"><span class="n">08</span><h2>טלפונים</h2><span class="en">PHONES</span></div>
+    <p>הטלפון הנייד הוא חלק משמעותי בלארפ הזה. דרכו דמויות פורצות תיבות, מקבלות משימות ומתקשרות עם שאר הצוותים.</p>
+    <div class="card a"><p><b>המלצה חשובה:</b> בגלל השימוש המרובה בטלפון, מומלץ מאוד להצטייד בסוללת גיבוי (מטען נייד / Powerbank) ובכבל טעינה. בשטח לא תהיה נקודת חשמל אישית לכל שחקן לטעינת טלפונים.</p></div>
+    <h3>חוקים בנושא טלפונים במשחק</h3>
+    <ol>
+      <li>אין שימוש בטלפון בזמן לחימה. מוציאים טלפון רק כשאין לחימה פעילה. אם מתחיל קרב, מכניסים את הטלפון לכיס, לתיק או למקום בטוח, ורק אז נלחמים.</li>
+      <li><b>טלפון ביד = לא חמוש.</b></li>
+      <li>דמות שאוחזת בטלפון נחשבת לא חמושה, ואסור לה להילחם או לחסום התקפות. אם דמות שמחזיקה טלפון מותקפת, התוקף מסמן את המכות בלי מגע פיזי ומכריז על הפגיעות בקול.</li>
+      <li>אין חסינות בזמן שימוש בטלפון, חוץ מסריקה של Scanner שהתחילה כחוק (ראו <a href="#models">חסינות בזמן פריצה</a>).</li>
+    </ol>
+    <h3>אפליקציית תקשורת</h3>
+    <p>יצרנו אפליקציה שדרכה יהיה אפשר לתקשר במהלך המשחק, בדומה לוואטסאפ (רק בלי הסחות דעת והודעות אוף־פליי). דרכה יעברו הודעות על קווסטים, תקשורת בין הקבוצות במחנה, ובין דמויות הנחייה לדמויות.</p>
+  </section>
+
+  <!-- 09 -->
+  <section id="resources">
+    <div class="sh"><span class="n">09</span><h2>משאבים</h2><span class="en">RESOURCES</span></div>
+    <p>רכיבים שמפוזרים בשטח בצורת קלפים. את המשאבים אפשר למצוא בחקר השטח, בתוך תיבות, או בהשלמת קווסטים וניצחון בוסים.</p>
+    <img class="wide-img" src="mech_resources.jpg" width="1200" height="640" alt="רשימת המשאבים: גלגל שיניים, כבל חשמל, שמן, בדיל, אלומיניום, נחושת, זהב, רכיבים אלקטרוניים, עור, בד" loading="lazy">
+  </section>
+
+  <!-- 10 -->
+  <section id="engineering">
+    <div class="sh"><span class="n">10</span><h2>עמדת ההנדסה והחנות של אמיל</h2><span class="en">ENGINEERING</span></div>
+    <p>בשטח ניטרלי בין שני המחנות נמצאת החנות של אמיל. שם אפשר:</p>
+    <ol>
+      <li><b>להשתמש במשאבים כדי לייצר יכולות מיוחדות</b> (עמדת ההנדסה מופעלת על ידי דמות הנחייה).<br><span class="dim">* רולפליי מגניב בעמדת ההנדסה מגדיל את הסיכוי לתוצרים טובים יותר.</span></li>
+      <li><b>לסחור במשאבים עם אמיל</b> בתמורה ליכולות אחרות או למשאבים אחרים (במחיר גבוה יותר).<br><span class="dim">* אפשר לסחור במשחק גם עם דמויות הנחייה אחרות.</span></li>
+      <li><b>לקנות דברים שימושיים לקווסטים.</b></li>
+    </ol>
+    <div class="card"><div class="k">WORKSHOP</div>
+      <p><b>עמדת ההנדסה</b> היא המקום שבו אנדרואידים ומכונות הופכים גרוטאות לכלים. במהלך המשחק תמצאו במרחבי השטח משאבים: חלקי מכונות, מתכות, כבלים, בד ועוד. לכל אחד מהם לבד אין ערך, אבל בשילוב הנכון הם יוצרים ערכות ריפוי, שדרוגים, נשקים מיוחדים וכלים לפריצה.</p>
+      <p><b>אין רשימת מתכונים מוכנה.</b> כל מה שנבנה כאן מתגלה דרך ניסוי. שילוב שגוי לא הולך לפח: הוא חושף רמז לכיוון הנכון. אספו, נסו, וחלקו את מה שגיליתם עם הקבוצה, או שמרו את זה לעצמכם.</p>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section id="hack">
+    <div class="sh"><span class="n">11</span><h2>פריצת תיבות</h2><span class="en">HACK THE BOX</span></div>
+    <p>בשטח מפוזרות תיבות עם מנעול פיזי וברקוד.</p>
+    <h3>מי יכול לפרוץ?</h3>
+    <p>רק <b>מכונות סריקה / S-Type</b> יכולות לפרוץ תיבות. מכונות קרב (Type B) ומכונות תחזוקה (Type H) לא יכולות לסרוק, לשחק או להזין קודים.</p>
+    <h3>שלבי הפריצה</h3>
+    <ol>
+      <li><b>איתור וסריקה:</b> מוצאים תיבה ומצלמים את הברקוד בטלפון.</li>
+      <li><b>הזדהות:</b> בפעם הראשונה שסורקים ברקוד, המשחק מבקש שם הזדהות. השם נשמר בטלפון ולא חוזר בפריצות הבאות.</li>
+      <li><b>פריצה:</b> מסך הפתיחה מראה את שם התיבה, את סוג המשחק ואת ההוראות.</li>
+    </ol>
+    <h3>שלושת משחקי הפריצה</h3>
+    <p>כל תיבה מקושרת לאחד משלושה משחקים:</p>
+    <ul>
+      <li><b>Shooter Protocol:</b> משחק עם שני ג׳ויסטיקים, שמאלי לתנועה וימני לכיוון ולירי. צריך להשמיד את הגרעין לפני שהזמן נגמר ולהתחמק מהירי שלו. מחזיקים את הטלפון לרוחב.</li>
+      <li><b>Memory Breach:</b> צופים ברצף של צמתים שנדלקים ולוחצים עליהם באותו סדר. מחזיקים את הטלפון לאורך.</li>
+      <li><b>Block Infiltration:</b> מזיזים בלוקים כדי לפנות לגרעין מסלול ליציאה. מחזיקים את הטלפון לאורך.</li>
+    </ul>
+    <h3>הצלחה</h3>
+    <p>על המסך יופיע קוד הפתיחה. מזינים אותו במנעול ופותחים את התיבה.</p>
+    <h3>כישלון</h3>
+    <p>כשנגמר הזמן או החיים, מופיע מסך ACCESS DENIED עם כפתור ״נסה שנית״. אם אין לחימה פעילה באזור, אפשר לנסות שוב.</p>
+    <h3 id="hack-codes">קודי סיוע</h3>
+    <p>במהלך המשחק אפשר להשיג קודי סיוע בני 6 תווים. מזינים אותם בכפתור המפתח 🔑, בתחילת המשחק או באמצעו. בזמן הזנת הקוד המשחק נעצר זמנית. <b>שימו לב: כל קוד הוא חד־פעמי, ואפשר לנצל אותו פעם אחת בלבד.</b></p>
+    <ul>
+      <li><b>+45 שניות:</b> תוספת זמן.</li>
+      <li><b>פתירה אוטומטית:</b> התיבה נפרצת מיד.</li>
+      <li><b>המשחק הוקל:</b> הקושי יורד.</li>
+      <li><b>עזרה מיוחדת:</b> משתנה לפי המשחק.</li>
+    </ul>
+  </section>
+
+  <a class="back" href="index.html">→ חזרה לאתר הראשי</a>
+  <div class="foot">PROJECT REBOOT // FIELD MANUAL</div>
+</div>
+</body>
+</html>
