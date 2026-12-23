@@ -218,7 +218,7 @@ footer { border-top:1px solid var(--br); padding:16px; text-align:center; font-s
   <div class="arc-head">
     <p class="sec-eye">Classified Archives</p>
     <h1 class="sec-title">Lore Database</h1>
-    <p class="arc-intro">כל המידע על עולם המשחק במקום אחד — סרטונים, מסמכים ופרוטוקולים. הארכיון מתעדכן כל הזמן.</p>
+    <p class="arc-intro">כל הלור שפרסמנו בפייסבוק, במקום אחד. הארכיון מתעדכן כל הזמן.</p>
     <div class="arc-term">&gt; ACCESS GRANTED // <span id="term-count">0</span> RECORDS DECRYPTED<span class="cur"></span></div>
   </div>
 
@@ -326,9 +326,10 @@ footer { border-top:1px solid var(--br); padding:16px; text-align:center; font-s
   }
 
   // ---- prepare items: stable IDs counted from the bottom, so adding at the top never renumbers ----
-  var items = [];
+  var items = [], moved = {};
   for(var i = 0; i < DATA.length; i++){
     var d = DATA[i];
+    if(d && d.hidden && d.merged){ moved['ARC-' + pad(DATA.length - i)] = d.merged; }
     if(!d || !d.title || d.hidden){ continue; }
     items.push({
       id: d.id ? String(d.id) : 'ARC-' + pad(DATA.length - i),
@@ -448,7 +449,7 @@ footer { border-top:1px solid var(--br); padding:16px; text-align:center; font-s
   // ---- modal ----
   var modal = $('modal'), openId = null, pushed = false;
 
-  function findItem(id){ for(var i = 0; i < items.length; i++){ if(items[i].id === id){ return items[i]; } } return null; }
+  function findItem(id){ id = moved[id] || id; for(var i = 0; i < items.length; i++){ if(items[i].id === id){ return items[i]; } } return null; }
 
   function linkify(h){ return h.replace(/(https?:\/\/[^\s<]+[^\s<.,:;!?)])/g, '<a class="m-link" href="$1" target="_blank" rel="noopener" dir="ltr">$1</a>'); }
   function bodyParas(txt){
@@ -478,6 +479,8 @@ footer { border-top:1px solid var(--br); padding:16px; text-align:center; font-s
       media = '<div class="ratio' + (emb.kind === 'doc' ? ' doc' : '') + '"><iframe src="' + esc(emb.src) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="' + esc(it.title) + '"></iframe></div>';
     } else if(it.type === 'image' && it.url){
       media = '<img src="' + esc(it.url) + '" alt="' + esc(it.title) + '">';
+    } else if(it.type === 'text' && it.thumb){
+      media = '<img src="' + esc(it.thumb) + '" alt="">';
     } else if(it.type === 'video' && thumbFor(it)){
       media = '<img src="' + esc(thumbFor(it)) + '" alt="">';
     }
@@ -517,7 +520,7 @@ footer { border-top:1px solid var(--br); padding:16px; text-align:center; font-s
   function openItem(id, fromClick){
     var it = findItem(id);
     if(!it){ return; }
-    openId = id;
+    id = it.id; openId = id;
     renderModal(it);
     modal.className = 'modal-ov open';
     document.body.style.overflow = 'hidden';
@@ -541,7 +544,7 @@ footer { border-top:1px solid var(--br); padding:16px; text-align:center; font-s
   }
   window.addEventListener('hashchange', function(){
     var id = decodeURIComponent(location.hash.replace(/^#/, ''));
-    if(id && findItem(id)){ if(id !== openId){ openItem(id, false); } }
+    if(id && findItem(id)){ if(findItem(id).id !== openId){ openItem(id, false); } }
     else { pushed = false; hideModal(); }
   });
   $('m-close').addEventListener('click', closeModal);
