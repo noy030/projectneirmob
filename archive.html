@@ -329,7 +329,7 @@ footer { border-top:1px solid var(--br); padding:16px; text-align:center; font-s
   var items = [];
   for(var i = 0; i < DATA.length; i++){
     var d = DATA[i];
-    if(!d || !d.title){ continue; }
+    if(!d || !d.title || d.hidden){ continue; }
     items.push({
       id: d.id ? String(d.id) : 'ARC-' + pad(DATA.length - i),
       type: typeInfo(d.type).k === d.type ? d.type : 'text',
