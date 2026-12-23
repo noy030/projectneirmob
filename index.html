@@ -532,15 +532,6 @@ section { padding: 56px 16px; }
 
 #lore { background:var(--bg); }
 .lore-teaser { max-width:700px; margin:0 auto; text-align:center; color:var(--tx-2); font-size:clamp(.92rem,2vw,1rem); line-height:1.9; }
-.acc-wrap { max-width:700px;margin:0 auto; border:1px solid var(--br);border-radius:var(--r);overflow:hidden; }
-.acc-item { border-bottom:1px solid var(--br); }
-.acc-item:last-child { border-bottom:none; }
-.acc-trigger { width:100%;background:none;border:none; display:flex;align-items:center;gap:12px; padding:16px 20px;cursor:pointer; min-height:var(--tap);text-align:right; -webkit-tap-highlight-color:transparent; transition:background .15s; }
-.acc-trigger:hover { background:rgba(255,255,255,.02); }
-.acc-trigger:active{ background:rgba(255,255,255,.04); }
-.acc-num { font-family:var(--ui);font-size:.68rem;color:var(--tx-3);min-width:20px;flex-shrink:0; }
-.acc-title { font-family:var(--ui);font-size:clamp(.68rem,2.1vw,.84rem);letter-spacing:.14em;color:var(--tx-2);text-transform:uppercase;flex:1;text-align:right; }
-.acc-item.open .acc-title { color:var(--tx); }
 .nav-links a.nav-db { color:var(--machine); }
 .db-cta { max-width:700px; margin:14px auto 0; display:flex; align-items:center; gap:14px; padding:16px 20px; border:1px solid var(--machine-2); border-radius:var(--r); background:rgba(122,184,180,.06); transition:background .2s,border-color .2s; }
 .db-cta:hover { background:rgba(122,184,180,.12); border-color:var(--machine); }
@@ -549,15 +540,6 @@ section { padding: 56px 16px; }
 .db-cta-main { flex:1; font-size:clamp(.86rem,2vw,.95rem); color:var(--machine); }
 .db-cta-arrow { font-family:var(--ui); color:var(--machine); transition:transform .2s; }
 .db-cta:hover .db-cta-arrow { transform:translateX(-4px); }
-.acc-stamp { font-family:var(--ui);font-size:.68rem;letter-spacing:.1em;color:var(--tx-3);border:1px solid var(--br);padding:3px 7px;border-radius:3px;white-space:nowrap;flex-shrink:0;display:none; }
-@media(min-width:440px){ .acc-stamp{display:block;} }
-.acc-arrow { font-family:var(--ui);font-size:.72rem;color:var(--tx-3);transition:transform .3s ease;flex-shrink:0; }
-.acc-item.open .acc-arrow { transform:rotate(90deg); }
-.acc-body { max-height:0;overflow:hidden;opacity:0;transition:max-height .42s cubic-bezier(.4,0,.2,1),opacity .25s ease; }
-.acc-item.open .acc-body { opacity:1; }
-.acc-inner { padding:0 20px 22px 20px; }
-.acc-text { font-size:clamp(.88rem,1.9vw,.98rem);color:var(--tx-2);line-height:1.9;border-right:2px solid var(--br-hi);padding-right:14px;margin-bottom:12px; }
-.acc-extra{ font-size:clamp(.82rem,1.7vw,.9rem);color:var(--tx-3);line-height:1.9;border-top:1px dashed var(--br);padding-top:12px; }
 
 #tech { background:var(--bg-2); }
 .tech-intro { max-width:660px;margin:0 auto 32px;text-align:center; background:var(--bg-3);border:1px solid var(--br);border-radius:var(--r);padding:20px 24px; }
@@ -1432,31 +1414,24 @@ var C = {
     {
       type:"android",num:"01",name:"Android Units",id:"YoRHa Combat Designation",
       desc:"האנדרואידים נוצרו על ידי האנושות כדי להילחם ביצורי המכונות שכבשו את כדור הארץ. בזמן שבני האדם חיים בגלות על הירח, האנדרואידים נשלחים לכדור הארץ כחיילים, סיירים ותומכי לחימה.",
-      longDesc:["במשחק תשחקו אנדרואידים תחת ארגון YoRHa, ביחידות של עד 5. לכל דמות אחד משלושה מודלים:","מודל קרבי (B-Type): מתמחה בלחימה ישירה. פעם במחזור חיים, כשהדמות נופלת, היא חוזרת מיד לקרב.","מודל סריקה (S-Type): מודיעין ופריצה. רק הוא יכול לסרוק ולפרוץ תיבות.","מודל מרפא (H-Type): מרפא חברים ומייצב את מי שנפל. פעם במחזור חיים יכול לרפא כמה חברים יחד.","הפרוטוקול אוסר על קיום חיים אישיים מחוץ לגבולות המשימה. אך בשטח, רבים מפרים כללים אלה בסתר."],
+      longDesc:["במשחק תשחקו אנדרואידים תחת ארגון YoRHa, ביחידות של עד 5. לכל דמות אחד משלושה מודלים:","מודל קרבי (B-Type): מתמחה בלחימה ישירה. פעם במחזור חיים הדמות יכולה להפעיל מגן אנרגיה: 20 שניות של חסינות לפגיעות נרף.","מודל סריקה (S-Type): מודיעין ופריצה. רק הוא יכול לסרוק ולפרוץ תיבות.","מודל מרפא (H-Type): מרפא חברים ומייצב את מי שנפל. פעם במחזור חיים יכול לרפא עד 3 דמויות יחד.","הפרוטוקול אוסר על קיום חיים אישיים מחוץ לגבולות המשימה. אך בשטח, רבים מפרים כללים אלה בסתר."],
       doc:"archive.html#ARC-008",
       data:[{k:"יעד ראשי",v:"השמדת הרובוטים"},{k:"סגנון",v:"היררכי, מיליטנטי"},{k:"עיקרון",v:"יעילות מעל הכל"},{k:"התנהגות",v:"קור רוח קרבי"}]
     },
     {
       type:"machine",num:"02",name:"Machine Lifeforms",id:"Network Intelligence Unit",
       desc:"הרובוטים נוצרו לצורכי מלחמה, אך עם הזמן פיתחו קהילות, תרבות ודפוסי התנהגות המזכירים בני אדם. הם חיים בצורה שיתופית ומשפחתית.",
-      longDesc:["במשחק תשחקו קהילות של מכונות, בצוותים של עד 5, שכל אחת מחקה משהו מהעולם הישן: משפחה, כפר, להקה, כת. גם למכונות שלושה מודלים:","מכונת קרב (B-Type): מתמחה בלחימה ישירה. פעם במחזור חיים, כשהמכונה נופלת, היא חוזרת מיד לקרב.","מכונת סריקה (S-Type): מודיעין ופריצה. רק היא יכולה לסרוק ולפרוץ תיבות.","מכונת תמיכה ורפואה (H-Type): מתקנת חברים ומייצבת את מי שנפל. פעם במחזור חיים יכולה לתקן כמה חברים יחד.","לצופה מבחוץ הן נראות תמימות — אך האם זאת האמת?"],
+      longDesc:["במשחק תשחקו קהילות של מכונות, בצוותים של עד 5, שכל אחת מחקה משהו מהעולם הישן: משפחה, כפר, להקה, כת. גם למכונות שלושה מודלים:","מכונת קרב (B-Type): מתמחה בלחימה ישירה. פעם במחזור חיים המכונה יכולה להפעיל מגן אנרגיה: 20 שניות של חסינות לפגיעות נרף.","מכונת מחקר (S-Type): מודיעין ופריצה. רק היא יכולה לסרוק ולפרוץ תיבות.","מכונת תחזוקה (H-Type): מתקנת חברים ומייצבת את מי שנפל. פעם במחזור חיים יכולה לתקן עד 3 דמויות יחד.","לצופה מבחוץ הן נראות תמימות — אך האם זאת האמת?"],
       doc:"archive.html#ARC-009",
       data:[{k:"מטרה",v:"הישרדות ולמידה"},{k:"סגנון",v:"קהילתי, שיתופי"},{k:"דפוס",v:"אנושי "},{k:"כוח",v:"קטלני בעת איום"}]
     }
   ],
-  lore:[
-    {title:"The Abandonment",stamp:"HISTORICAL",text:"לפני אלפי שנים מכונות חייזריות פלשו לכדור הארץ. האנושות ברחה לבסיסי הירח ומינתה את האנדרואידים לנהל את המלחמה.",long:"עד היום המלחמה מתנהלת. האנושות עדיין על הירח. המכונות עדיין מסתובבות ומהוות איום."},
-    {title:"The Machine Network",stamp:"INTELLIGENCE",text:"כל יצורי המכונות מקושרים דרך רשת משותפת — תודעה קולקטיבית המשתפת מידע וזיכרונות בזמן אמת.",long:"הרשת הפכה לאוסף אינדיבידואלים עם צרכים שונים. חלקם אלימים, חלקם תמימים, וחלקם פשוט רוצים לחיות."},
-    {title:"YoRHa Directive",stamp:"CLASSIFIED",text:"יחידות אנדרואיד פועלות תחת היררכיה נוקשה. אסור השימוש בשמות אישיים, הבעת רגשות, או חיים אישיים מחוץ לגבולות המשימה.",long:"הפרוטוקול בנוי על אמונה שאנדרואידים יעילים יותר ללא רגשות. אך ההיסטוריה מוכיחה ההפך."},
-    {title:"The Ruined Cities",stamp:"FIELD OBS.",text:"שטח המשחק משתרע על יסודות עיר אנושית לשעבר — מגדלים קורסים, כיכרות מוצפות, ושרידי מכונות עתיקות.",long:"שדה המשחק מחולק לאזורים עם אווירה שונה. בחלק מהם ברורה השליטה — ובאחרים, הכל אפשרי."},
-    {title:"Outliers",stamp:"ANOMALY",text:"לא כל אינדיבידואל מתאים לאידיאולוגיה של סיעתו. אנדרואידים שנטשו, מכונות שעזבו. חיים בשוליי המלחמה ארוכת השנים.",long:"ה-Outliers נלחמים למענם בלבד ומוצאים בריתות זמניות בהתאם לצורך."}
-  ],
   rules:[
     {warn:true, icon:'<svg viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>',title:"Safety Protocol",short:'מילת בטיחות "חד"ל" מפסיקה את כל הלחימה מיד, ללא שאלות.',detail:"כאשר נאמרת, כולם עוצרים מיד. הבטיחות הפיזית והנפשית חשובה יותר מכל סיפור."},
-    {warn:false,icon:'<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg>',title:"Combat System",short:"נשקי לארפ רכים ונשקי נרף תקניים בלבד. כל נשק עובר בדיקת בטיחות בכניסה ומקבל מדבקה.",detail:'מותרים רובי Nerf, X-Shot ו-Dart Zone, עם תחמושת Accustrike Elite או Mega. אסורים: נשקי הטלה, חץ וקשת של נרף, איירסופט, כדורי ג׳ל וחיקויים זולים. לא מכוונים לפנים, לא בנשק ולא בנרף.'},
+    {warn:false,icon:'<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg>',title:"Combat System",short:"נשקי לארפ רכים ונשקי נרף תקניים בלבד. כל נשק עובר בדיקת בטיחות בכניסה ומקבל מדבקה.",detail:'מותרים רובי Nerf, X-Shot ו-Dart Zone, עם תחמושת Accustrike, Elite או Mega. אסורים: נשקי הטלה, חץ וקשת (כולל של נרף), איירסופט, כדורי ג׳ל וחיקויים זולים. לא מכוונים לפנים, לא בנשק ולא בנרף.'},
     {warn:true, icon:'<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',title:"Consent & Respect",short:"יש לכבד גבולות אישיים בכל עת. הטרדה גורמת להסרה מיידית.",detail:"קונפליקטים בין דמויות מעודדים. קונפליקטים בין שחקנים — לא. כל בעיה: פנה לחבר צוות."},
     {warn:false,icon:'<svg viewBox="0 0 24 24"><path d="M12 2c-5.52 0-10 4.48-10 10 0 5.52 4.48 10 10 10s10-4.48 10-10c0-5.52-4.48-10-10-10zm-3 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm6 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM12 18c-2.5 0-4.67-1.4-5.5-3.5h11c-.83 2.1-3 3.5-5.5 3.5z"/></svg>',title:"Character Integrity",short:"שמור על דמות בתוך אזור המשחק. מטאגיימינג פוגע בחוויה של כולם.",detail:"בתוך האזור — אתה הדמות שלך. לצאת מדמות: ידיים באיקס על החזה."},
-    {warn:false,icon:'<svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm1 16h-2v-2h2v2zm0-4h-2V9h2v5z"/></svg>',title:"Death & Respawn",short:"ירדתם ל-0 נקודות חיים? אתם מנוטרלים, ויש 30 שניות שבהן מרפא יכול לייצב אתכם.",detail:"מנוטרלים לא נלחמים: הולכים עם נשק מורד למקום בטוח קרוב וכורעים ברך. עברו 30 שניות בלי ייצוב? הדמות מתה. שמים יד על הראש והולכים לנקודת ה-Respawn, ומשם חוזרים למשחק. מכונות חוזרות שלמות, כי הזיכרון שלהן שמור ברשת. אנדרואידים מאבדים את כל מה שקרה מאז גיבוי הזיכרון האחרון בקופסה השחורה, ולפעמים גם מה שגובה חוזר פגום. <a class=\"faq-link\" href=\"archive.html#ARC-017\">הסיפור המלא בארכיון ←</a> מוות קבוע נעשה רק בתיאום עם המארגנים. אל תפחדו מרגע המוות, לפעמים זה הרגע הכי טוב במשחק."},
+    {warn:false,icon:'<svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm1 16h-2v-2h2v2zm0-4h-2V9h2v5z"/></svg>',title:"Death & Respawn",short:"ירדתם ל-0 נקודות חיים? אתם מנוטרלים, ויש 30 שניות שבהן מרפא יכול לייצב אתכם.",detail:"מנוטרלים לא נלחמים: מותר ללחוש בלבד. אם יש לחימה באזור, הולכים (בלי לרוץ) למקום הבטוח הקרוב עם הנשק מורם מעל הראש, וכורעים ברך. עברו 30 שניות בלי ייצוב? הדמות מתה. שמים יד על הראש והולכים לנקודת ה-Respawn, ומשם חוזרים למשחק. מכונות חוזרות שלמות, כי הזיכרון שלהן שמור ברשת. אנדרואידים מאבדים את כל מה שקרה מאז גיבוי הזיכרון האחרון בקופסה השחורה, ולפעמים גם מה שגובה חוזר פגום. <a class=\"faq-link\" href=\"archive.html#ARC-017\">הסיפור המלא בארכיון ←</a> מוות קבוע נעשה רק בתיאום עם המארגנים. אל תפחדו מרגע המוות, לפעמים זה הרגע הכי טוב במשחק."},
     {warn:false,icon:'<svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>',title:"Organizer Authority",short:"למארגנים סמכות סופית בכל מחלוקת. התייחס לכולם בכבוד.",detail:"הצוות כאן כדי לוודא שכולם נהנים. בכל בעיה — פנה מיד."}
   ],
   gallery:[
@@ -1544,20 +1519,6 @@ document.getElementById('faction-wrap').innerHTML = mapJoin(C.factions,function(
     '\n  </div>';
 });
 
-if(document.getElementById('lore-wrap')) document.getElementById('lore-wrap').innerHTML = mapJoin(C.lore,function(l,i){
-  return '\n  <div class="acc-item">'+
-    '\n    <button class="acc-trigger">'+
-    '\n      <span class="acc-num">'+padN(i+1,2)+'</span>'+
-    '\n      <span class="acc-title">'+l.title+'</span>'+
-    '\n      <span class="acc-stamp">'+l.stamp+'</span>'+
-    '\n      <span class="acc-arrow">▶</span>'+
-    '\n    </button>'+
-    '\n    <div class="acc-body"><div class="acc-inner">'+
-    '\n      <p class="acc-text">'+l.text+'</p>'+
-    '\n      <p class="acc-extra">'+l.long+'</p>'+
-    '\n    </div></div>'+
-    '\n  </div>';
-});
 // factions: read more
 each(document.querySelectorAll('.fac-more'),function(b){
   b.addEventListener('click',function(){
@@ -1565,7 +1526,7 @@ each(document.querySelectorAll('.fac-more'),function(b){
     b.textContent=o?'הצג פחות ▴':'קרא עוד ▾'; b.setAttribute('aria-expanded',o?'true':'false');
   });
 });
-// accordion: one open at a time (shared by lore + faq)
+// accordion: one open at a time (faq)
 function bindAccordion(itemSel,trigSel,bodySel){
   var items=document.querySelectorAll(itemSel);
   each(items,function(item){
@@ -1576,7 +1537,6 @@ function bindAccordion(itemSel,trigSel,bodySel){
     });
   });
 }
-bindAccordion('.acc-item','.acc-trigger','.acc-body');
 
 document.getElementById('rules-wrap').innerHTML = mapJoin(C.rules,function(r,i){
   return '\n  <div class="r-item '+(r.warn?'warn':'')+'">'+
