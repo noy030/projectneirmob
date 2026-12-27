@@ -311,7 +311,7 @@ footer { border-top:1px solid var(--br); padding:16px; text-align:center; font-s
 </div>
 <div id="toast"></div>
 
-<script src="archive-data.js?v=20261227"></script>
+<script src="archive-data.js?v=20261227b"></script>
 <script>
 // ES5 only — old Android WebViews.
 (function(){
@@ -360,6 +360,7 @@ footer { border-top:1px solid var(--br); padding:16px; text-align:center; font-s
       if(isFile(u)){ return {src:u, kind:'file'}; }
       if((id = ytId(u))){ return {src:'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1&autoplay=1', kind:'video'}; }
       if((id = driveId(u))){ return {src:'https://drive.google.com/file/d/' + id + '/preview', kind:'video'}; }
+      if(/^https?:\/\/(www\.)?facebook\.com\/[^\/]+\/videos\/\d+/.test(u)){ return {src:'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(u) + '&show_text=false', kind:'video'}; }
     }
     if(it.type === 'doc'){
       var g = gdocPreview(u); if(g){ return {src:g, kind:'doc'}; }
